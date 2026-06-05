@@ -1,20 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "sg-curriculum"
-version = "0.2.0"
-description = "Local-first Smart Guitar curriculum runtime (device-local identity + SQLite)."
+version = "0.1.0"
+description = "Smart Guitar Curriculum — canonical curriculum and drill content definitions"
 readme = "README.md"
-requires-python = ">=3.10"
-dependencies = []
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Smart Guitar Team" }]
+dependencies = [
+    "sg-spec>=2.0.0",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
 
-[project.scripts]
-sgc = "runtime.cli:main"
-
-[tool.setuptools.packages.find]
-where = [".", "src"]
-include = ["runtime*", "sg_coach*", "sg_groove*"]
+[tool.hatch.build.targets.wheel]
+packages = ["src/sg_curriculum"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v"
